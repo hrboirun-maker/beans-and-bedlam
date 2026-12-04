@@ -1,0 +1,32 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const {execFileSync} = require('node:child_process');
+const work = fs.mkdtempSync(path.join(os.tmpdir(), 'beans-bedlam-content-'));
+try {
+  const compiled = path.join(work, 'compiled');
+  execFileSync(process.execPath, [require.resolve('typescript/bin/tsc'), 'lib/content.ts', 'lib/products.ts', '--outDir', compiled, '--module', 'commonjs', '--target', 'ES2020', '--resolveJsonModule', '--esModuleInterop', '--skipLibCheck', '--strict'], {stdio:'pipe'});
+  const {getPublished,validatePublishedEntry} = require(path.join(compiled,'lib/content.js'));
+  const root=path.join(work,'content');fs.mkdirSync(path.join(root,'articles'),{recursive:true});
+  const write=(name,value)=>fs.writeFileSync(path.join(root,'articles',name+'.json'),JSON.stringify(value));
+  const entry={slug:'approved-guide',title:'Content test',summary:'Temporary verification fixture only.',status:'published',approved:true,author:'Test author',publishedAt:'2020-01-01',topic:'Pet Sitting',sections:[{heading:'A test section',paragraphs:['This temporary fixture never enters the public repository.']}]};
+  write('approved-guide',entry);
+  write('draft-guide',{...entry,slug:'draft-guide',status:'draft'});
+  write('unapproved-guide',{...entry,slug:'unapproved-guide',approved:false});
+  write('future-guide',{...entry,slug:'future-guide',publishedAt:'2099-01-01'});
+  assert.deepEqual(getPublished('articles',root).map(e=>e.slug),['approved-guide']);
+  assert.throws(()=>validatePublishedEntry({...entry,publishedAt:'2026-02-31'},'articles'));
+  assert.throws(()=>validatePublishedEntry({...entry,topic:'Unrecognized topic'},'articles'));
+  assert.throws(()=>validatePublishedEntry({...entry,productIds:['missing-product']},'articles'));
+  assert.throws(()=>validatePublishedEntry({...entry,image:{src:'/images/test.webp',alt:''}},'articles'));
+  assert.throws(()=>validatePublishedEntry({...entry,sections:[]},'articles'));
+  assert.throws(()=>validatePublishedEntry({...entry,download:{href:'/downloads/../secret',fileType:'PDF',sizeLabel:'1 KB'}},'resources'));
+  assert.throws(()=>validatePublishedEntry({...entry,sources:[{title:'Unsafe link',url:'javascript:alert(1)'}]},'articles'));
+  write('approved-guide',{...entry,image:{src:'/images/missing.webp',alt:'Missing test image'}});
+  assert.throws(()=>getPublished('articles',root),/Missing image/);
+  write('approved-guide',entry);
+  write('incorrect-filename',{...entry,slug:'another-slug'});
+  assert.throws(()=>getPublished('articles',root),/Filename must match/);
+  console.log('PASS: approved-only publishing, draft/future exclusion, metadata validation, actual assets, safe references and stable slug filenames.');
+} finally {fs.rmSync(work,{recursive:true,force:true});}

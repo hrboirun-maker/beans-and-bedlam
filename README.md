@@ -1,19 +1,20 @@
-# Beans & Bedlam Pet Co. — Next.js homepage prototype
+# Beans & Bedlam Pet Co.
 
-This is a preview of the custom site, built using Next.js App Router. It is not yet connected to Etsy or GoDaddy.
+Next.js App Router website for https://beansandbedlam.com, deployed through the existing GitHub/Vercel integration.
 
-## Quick start (after uploading to GitHub)
-- Import the GitHub repository in Vercel; framework preset: **Next.js**.
-- Vercel will run `npm install` and `npm run build` automatically.
-- Once the preview looks right, follow Vercel's domain instructions for `beansandbedlam.com` in GoDaddy DNS.
+## Work locally
 
-## Important before launch
-1. Your original wide logo is included in the header and the stacked logo in the footer. They are in `public/images`.
-2. Replace each blank product `url` in `app/page.tsx` with the exact published Etsy listing URL. The current contact links are **not** live purchase buttons; they ask for the listing link. After obtaining Etsy URLs, change the card links to `href={p.url}` with the label `Shop on Etsy`.
-3. Replace placeholder resource cards with actual articles before claiming they're live.
-4. Product photos are styled mockups. Please check they accurately represent the final PDF before publishing.
+- `npm install`
+- `npm run dev`
+- `npm run check:content`
+- `npm run build`
 
-## Preview locally
-`npm install` then `npm run dev`, open http://localhost:3000.
+The shared site shell lives in components/. The approved yellow/white/teal homepage remains in app/page.tsx. Shop, Pet Care Library, Meet Our Bedlam, Rescue Corner, About Us and Free Resources have their own routes. Product data and existing Etsy destinations are shared through content/products.json.
 
-No checkout, email collection, analytics or paid integrations have been added.
+## Publishing
+
+See content/README.md for the owner-approval workflow, record fields and privacy boundaries. Content uses validated JSON records and shared templates, not a separately coded page per article. Work manages publishing; no CMS account, database, email platform or browser editor is configured.
+
+The introductory hubs are noindex and omitted from the sitemap until approved content is available. The homepage and Shop are indexable. Existing homepage anchors, Pinterest domain verification and Etsy checkout are preserved. Do not commit unapproved personal drafts or photographs: this repository is public.
+
+Personal founder history, real pet profiles, articles, free downloads and newsletter implementation belong to the later approved roadmap projects. No fabricated content is needed to populate the foundation.

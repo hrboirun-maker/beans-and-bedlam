@@ -1,0 +1,3 @@
+import EtsyLink from "./EtsyLink";
+import type {products} from "../lib/products";
+export default function ProductCard({product}:{product:typeof products[number]}){return <article className={`shop-card ${product.category}`}><EtsyLink className="shop-card-image" href={product.url} label={`View ${product.name} on Etsy`}><img src={product.image} alt={product.imageAlt} width="773" height="1000" loading="lazy"/></EtsyLink><div className="shop-card-info"><h3>{product.name}{product.category==="binders"?" Edition":""}</h3><p>{product.description}</p><p className="price">{product.price}</p><EtsyLink className="text-link" href={product.url} label={`Shop ${product.name} on Etsy`}>Shop on Etsy</EtsyLink></div></article>;}

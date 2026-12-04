@@ -1,0 +1,3 @@
+import Link from "next/link";
+import {navigation,site} from "../lib/site";
+export default function SiteFooter(){return <footer className="site-footer container"><div className="footer-row"><Link href="/" aria-label="Beans & Bedlam Pet Co. home"><img src="/images/brand-logo-horizontal.png" alt="Beans & Bedlam Pet Co." width="992" height="402" className="footer-logo" loading="lazy"/></Link><nav aria-label="Footer navigation">{navigation.map(n=><Link key={n.href} href={n.href}>{n.label}</Link>)}<Link href="/resources">Free Resources</Link><a href={`mailto:${site.email}`}>Contact</a></nav><p>For pets, their people, and<br/> all the bedlam in between.</p></div><small>© {new Date().getFullYear()} {site.name} Purchases are completed on Etsy.</small></footer>}
