@@ -11,7 +11,7 @@ export const hubs = [
   {href:"/pet-care",title:"Pet Care Library",description:"Practical guides for everyday care, pet sitting, records and emergency planning.",ready:false},
   {href:"/our-bedlam",title:"Meet Our Bedlam",description:"A place for the real pets and stories behind Beans & Bedlam.",ready:false},
   {href:"/rescue",title:"Rescue Corner",description:"Thoughtful rescue stories, lessons and ways to help.",ready:false},
-  {href:"/about",title:"About Us",description:"The purpose and personality behind Beans & Bedlam Pet Co.",ready:false},
+  {href:"/about",title:"About Us",description:"Meet Heather and the rescue family behind Beans & Bedlam Pet Co.",ready:true},
   {href:"/resources",title:"Free Resources",description:"A home for helpful pet-care printables and practical downloads.",ready:false},
 ];
 export function pageMetadata(path:string,title:string,description:string,ready=true,image="/images/scruffy-dog-cat-hero.webp"):Metadata {

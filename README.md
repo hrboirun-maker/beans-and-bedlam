@@ -15,6 +15,6 @@ The shared site shell lives in components/. The approved yellow/white/teal homep
 
 See content/README.md for the owner-approval workflow, record fields and privacy boundaries. Content uses validated JSON records and shared templates, not a separately coded page per article. Work manages publishing; no CMS account, database, email platform or browser editor is configured.
 
-The introductory hubs are noindex and omitted from the sitemap until approved content is available. The homepage and Shop are indexable. Existing homepage anchors, Pinterest domain verification and Etsy checkout are preserved. Do not commit unapproved personal drafts or photographs: this repository is public.
+The introductory content hubs are noindex and omitted from the sitemap until approved content is available. The homepage, Shop and approved About story are indexable. The owner approved publication of the founder story on December 8, 2026; its private source notes and photo plans remain outside this public repository. Existing homepage anchors, Pinterest domain verification and Etsy checkout are preserved. Do not commit unapproved personal drafts or photographs: this repository is public.
 
 Personal founder history, real pet profiles, articles, free downloads and newsletter implementation belong to the later approved roadmap projects. No fabricated content is needed to populate the foundation.
